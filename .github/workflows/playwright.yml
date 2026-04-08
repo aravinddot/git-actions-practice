@@ -2,8 +2,12 @@ name: Playwright Tests
 on:
   push:
     branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+
+  schedule:
+    # 12:30 UTC = 6:00 PM IST (UTC+5:30), runs every day
+    - cron: '30 12 * * *'
+
+  workflow_dispatch:
 jobs:
   test:
     timeout-minutes: 60
